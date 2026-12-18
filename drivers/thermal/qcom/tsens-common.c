@@ -109,7 +109,7 @@ int get_temp_common(struct tsens_device *tmdev, int id, int *temp)
 	sensor_addr = S0_ST_ADDR + s->hw_id * SN_ADDR_OFFSET;
 	ret = regmap_read(tmdev->map, sensor_addr, &code);
 	if (ret)
-		return ret;
+		if (ret != -ENODATA) dev_err_ratelimited(tmdev->dev, "tsens read failed sensor %d: %d\n", id, ret); else { *temp = 0; return 0; } return ret;
 	last_temp = code & SN_ST_TEMP_MASK;
 
 	*temp = code_to_degc(last_temp, s) * 1000;

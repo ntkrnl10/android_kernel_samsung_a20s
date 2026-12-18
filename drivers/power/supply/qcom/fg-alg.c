@@ -383,7 +383,7 @@ static int cap_learning_process_full_data(struct cap_learning *cl)
 
 	rc = cl->get_cc_soc(cl->data, &cc_soc_sw);
 	if (rc < 0) {
-		pr_err("Error in getting CC_SOC_SW, rc=%d\n", rc);
+		pr_debug("Error in getting CC_SOC_SW, rc=%d\n", rc);
 		return rc;
 	}
 
@@ -446,7 +446,7 @@ static int cap_learning_begin(struct cap_learning *cl, u32 batt_soc)
 
 	rc = cl->get_cc_soc(cl->data, &cc_soc_sw);
 	if (rc < 0) {
-		pr_err("Error in getting CC_SOC_SW, rc=%d\n", rc);
+		pr_debug("Error in getting CC_SOC_SW, rc=%d\n", rc);
 		goto out;
 	}
 

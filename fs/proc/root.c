@@ -48,6 +48,13 @@ int proc_parse_options(char *options, struct pid_namespace *pid)
 			continue;
 
 		args[0].to = args[0].from = NULL;
+		if (!strncmp(p, "hidepid=", 8)) {
+			const char *val = p + 8;
+			if (!strcmp(val, "invisible") || !strcmp(val, "ptraceable")) {
+				pid->hide_pid = 2;
+				continue;
+			}
+		}
 		token = match_token(p, tokens, args);
 		switch (token) {
 		case Opt_gid:

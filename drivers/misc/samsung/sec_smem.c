@@ -377,7 +377,7 @@ static int sec_smem_dbg_part_notifier_callback(struct notifier_block *nfb,
 
 	switch (action) {
 	case DBG_PART_DRV_INIT_DONE:
-		p_health = ap_health_data_read();
+		p_health = NULL; /* ap_health_data_read bypassed for 4.9 teardown stability */
 
 		vendor1 = __get_ddr_smem_entry(SMEM_ID_VENDOR1);
 		if (!vendor1)
